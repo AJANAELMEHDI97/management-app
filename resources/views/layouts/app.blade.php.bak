@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>@yield('title','Nassima Project')</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {{-- Core styles (adjust paths if yours differ) --}}
+  <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/fontawesome.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/nassima-theme.css') }}">
+
+  @yield('head')
+</head>
+<body>
+  {{-- Topbar --}}
+  <nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#topbar" aria-expanded="false">
+          <span class="sr-only">Toggle nav</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="{{ url('/') }}">Nassima Project</a>
+      </div>
+      <div class="collapse navbar-collapse" id="topbar">
+        <ul class="nav navbar-nav navbar-right">
+          <li><a href="{{ route('profile.edit') }}"><i class="fa fa-user"></i> Profile</a></li>
+          {{-- Logout must be POST --}}
+          <li>
+            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:inline">
+              @csrf
+              <button type="submit" class="btn btn-link navbar-btn" style="padding:15px 15px;color:#9fb0cc">
+                <i class="fa fa-sign-out"></i> Logout
+              </button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  {{-- Main layout --}}
+  <div class="container-fluid" style="margin-top:60px">
+    <div class="row">
+      {{-- LEFT SIDEBAR --}}
+      <aside class="col-sm-3 col-md-2 sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-block">
+            <div class="sidebar-title">Navigation</div>
+            <ul class="nav nav-pills nav-stacked side-nav">
+              <li class="{{ request()->is('/') ? 'active' : '' }}">
+                <a href="{{ url('/') }}"><i class="fa fa-home"></i> Home</a>
+              </li>
+              <li class="{{ request()->is('projects*') ? 'active' : '' }}">
+                <a href="{{ route('projects.index') }}"><i class="fa fa-list"></i> Projects</a>
+              </li>
+              <li class="{{ request()->is('members*') ? 'active' : '' }}">
+                <a href="{{ route('members.index') }}"><i class="fa fa-users"></i> Members</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Administration</div>
+            <ul class="nav nav-pills nav-stacked side-nav small">
+              <li><a href="#"><i class="fa fa-shield"></i> 2FA & Security</a></li>
+              <li><a href="#"><i class="fa fa-id-badge"></i> Roles & Teams</a></li>
+              <li><a href="#"><i class="fa fa-server"></i> Staging / Zoning</a></li>
+              <li><a href="#"><i class="fa fa-history"></i> Audit Logs</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">DevOps</div>
+            <ul class="nav nav-pills nav-stacked side-nav small">
+              <li><a href="#"><i class="fa fa-code-fork"></i> CI/CD (Jenkins)</a></li>
+              <li><a href="#"><i class="fa fa-check-circle"></i> SonarQube Quality</a></li>
+              <li><a href="#"><i class="fa fa-line-chart"></i> Monitoring</a></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title">Views</div>
+            <ul class="nav nav-pills nav-stacked side-nav small">
+              <li><a href="#"><i class="fa fa-sliders"></i> Gantt</a></li>
+              <li><a href="#"><i class="fa fa-columns"></i> Kanban</a></li>
+              <li><a href="#"><i class="fa fa-archive"></i> Completed Projects</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+
+      {{-- RIGHT CONTENT --}}
+      <main class="col-sm-9 col-md-10">
+        <h5 class="tiny" style="margin:0 0 8px">@yield('breadcrumbs')</h5>
+        @yield('content')
+      </main>
+    </div>
+  </div>
+
+  {{-- Scripts --}}
+  <script src="{{ asset('js/jquery.min.js') }}"></script>
+  <script src="{{ asset('js/bootstrap.min.js') }}"></script>
+  @yield('scripts')
+</body>
+</html>

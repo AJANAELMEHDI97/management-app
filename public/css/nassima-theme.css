@@ -1,0 +1,289 @@
+
+:root {
+  --primary: #6d28d9;
+  --primary-hover: #7c3aed;
+  --accent: #10b981;
+  --bg: #f9fafb;
+  --bg-light: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+body {
+  background: var(--bg);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+body.theme-dark {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+body.theme-dark .sidebar {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+body.theme-dark .sidebar a {
+  color: #f1f5f9;
+}
+body.theme-dark .sidebar a:hover,
+body.theme-dark .sidebar a.active {
+  background-color: #4c1d95;
+  color: white;
+}
+body.theme-dark .header {
+  background: linear-gradient(to right, #1e1b4b, #111827);
+  color: #c084fc;
+}
+body.theme-dark .card {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+body.theme-dark .btn {
+  background-color: #7c3aed;
+}
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+/* Modern UI Refresh for Nassima Management App - Polished */
+
+:root {
+  --primary: #6d28d9;
+  --primary-hover: #7c3aed;
+  --accent: #10b981;
+  --bg: #f9fafb;
+  --bg-light: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.wrapper {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-light);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  font-weight: 600;
+  color: var(--primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.sidebar {
+  background-color: var(--bg-light);
+  padding: 1.5rem;
+  border-right: 1px solid var(--border);
+  min-width: 240px;
+}
+
+.nav-group {
+  margin-bottom: 2rem;
+}
+
+.nav-title {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.content {
+  flex-grow: 1;
+  padding: 2rem;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.sub-muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background-color: var(--bg-light);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.card h3,
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.btn {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s ease;
+  border: none;
+}
+
+.btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-default {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-default:hover {
+  background-color: #f3f4f6;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background-color: white;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f3f4f6;
+}
+
+/* DARK THEME STYLES */
+
+body.theme-dark {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+body.theme-dark .sidebar {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+
+body.theme-dark .sidebar a {
+  color: #f1f5f9;
+}
+
+body.theme-dark .sidebar a:hover,
+body.theme-dark .sidebar a.active {
+  background-color: #4c1d95;
+  color: white;
+}
+
+body.theme-dark .topbar {
+  background: #1f2937;
+  color: #c084fc;
+  border-color: #2d3748;
+}
+
+body.theme-dark .card {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+
+body.theme-dark .btn {
+  background-color: #7c3aed;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.theme-dark .table-hover tbody tr:hover {
+  background-color: #334155;
+}
+.btn-danger {
+  background-color: #dc2626; /* red-600 */
+  color: #fff !important;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b91c1c; /* darker red */
+}
